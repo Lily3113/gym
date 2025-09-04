@@ -1,0 +1,125 @@
+.container {
+  display: flex;
+  justify-content: space-between; /* Push content left, image right */
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 3rem;
+  background-color: #fff;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.container::before {
+  content: '';
+    opacity: 0.4;
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+  mix-blend-mode: multiply;
+  width: 15rem;
+  height: 15rem;
+  background-color: #ff69b4;
+  top: 2rem;
+  left: 2rem;
+}
+
+.container::after {
+  content: '';
+    opacity: 0.4;
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+  mix-blend-mode: multiply;
+  width: 18rem;
+  height: 18rem;
+  background-color: #a453d3;
+  bottom: 0rem;
+  right: 2rem;
+}
+
+.content {
+  flex: 1;
+  max-width: 500px;
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.text {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.button {
+  background: linear-gradient(90deg, #a453d3 0%, #5a6edc 100%);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+background: linear-gradient(90deg, #933ec4 0%, #5a6fe6 100%);
+}
+
+.imageContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  max-width: 500px;
+  min-height: 25rem;
+  border-radius: 1.5rem;
+  background-color: #f0f0f0;
+  background-image: linear-gradient(to right, #ccc 1px, transparent 1px), linear-gradient(to bottom, #ccc 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.coachImage {
+  width: 90%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .content {
+    max-width: 100%;
+  }
+
+  .imageContainer {
+    width: 100%;
+    margin-top: 2rem;
+    min-height: auto;
+    background-size: 15px 15px;
+  }
+  
+  .container::before,
+  .container::after {
+    display: none;
+  }
+}

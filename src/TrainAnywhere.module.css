@@ -1,0 +1,118 @@
+.container {
+  display: flex;
+  justify-content: flex-start; /* Align items to the left */
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 3rem;
+  background-color: #fff;
+  flex-wrap: wrap;
+}
+
+.content {
+  flex: 1;
+  max-width: 500px;
+  text-align: left; /* Align text to the left */
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.text {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.button {
+  background: linear-gradient(90deg, #a453d3 0%, #5a6edc 100%);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: block;           /* Make button take full line */
+  margin: 0 auto;           /* Center the button horizontally */
+}
+
+.button:hover {
+ background: linear-gradient(90deg, #933ec4 0%, #5a6fe6 100%);
+}
+
+.imageContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  
+  max-width: 260px;
+  border-radius: 1.5rem;
+  min-height: 18rem;
+  margin-left: 400px; /* Pushes image container to the far right */
+}
+
+/* The pseudo-elements for the blurred paint splashes */
+.imageContainer::before,
+.imageContainer::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+.imageContainer::before {
+  width: 15rem;
+  height: 15rem;
+  background-color: #b565e3;
+  top: -2rem;
+  left: -2rem;
+}
+
+.imageContainer::after {
+  width: 18rem;
+  height: 18rem;
+  background-color: #ff69b4;
+  bottom: -2rem;
+  right: -2rem;
+}
+
+.mainImage {
+  width: 100%; /* Make image smaller */
+  max-width: 320px; /* Limit image width */
+  height: auto;
+  border-radius: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .content {
+    max-width: 100%;
+  }
+
+  .imageContainer {
+    width: 100%;
+    margin-top: 2rem;
+    min-height: auto;
+  }
+  
+  .imageContainer::before,
+  .imageContainer::after {
+    display: none;
+  }
+}

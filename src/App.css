@@ -1,38 +1,34 @@
-.App {
-  text-align: center;
+/*
+  This is the global stylesheet for the application.
+  It's used to define styles that apply to all components,
+  such as font family, color variables, and global resets.
+*/
+
+:root {
+  --primary-purple: #b565e3;
+  --secondary-pink: #ff69b4;
+  --text-dark: #333;
+  --text-medium: #666;
+  --bg-light: #f7f7f7;
+  --bg-white: #fff;
+  --bg-yellow: #ffc107;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Global font setting for the entire application */
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* A simple reset for all elements */
+* {
+  box-sizing: border-box;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Styles for a smooth scrolling experience */
+html {
+  scroll-behavior: smooth;
 }

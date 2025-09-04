@@ -1,0 +1,123 @@
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 3rem;
+  background-color: #f7f7f7;
+}
+
+.heroContent {
+  flex: 1;
+  max-width: 50%;
+  padding-right: 2rem;
+}
+
+.heroTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.heroText {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 1rem;
+  
+}
+
+.primaryButton {
+  background-color: #b565e3;
+  background: linear-gradient(90deg, #b565e3 0%, #6a82fb 100%);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.primaryButton:hover {
+ background: linear-gradient(90deg, #a453d3 0%, #5a6edc 100%);
+}
+
+.secondaryButton {
+  background: linear-gradient(90deg, #b565e3 0%, #6a82fb 100%);
+  color: #fff; /* White text for visibility */
+  padding: 0.75rem 2rem;
+  border: 0.1px solid #b565e3;
+  border-radius: 9999px;
+  font-weight: 800; /* Slightly bolder */
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.secondaryButton:hover {
+  background: linear-gradient(90deg, #a453d3 0%, #5a6edc 100%);
+  color: #fff;
+}
+.heroImageContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative; /* This is crucial for absolute positioning of children */
+}
+
+.heroImage {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 1.5rem;
+  position: relative; /* Needs to be positioned to use z-index effectively */
+  z-index: 2; /* Ensure the main image is on top */
+}
+
+/* Updated CSS for the splash image */
+.splashImage {
+  position: absolute;
+  top: 50%; /* Adjust vertical position */
+  left: 50%; /* Adjust horizontal position */
+  transform: translate(-50%, -50%); /* Centers the image */
+  width: 90%; /* Make it larger to cover the background */
+  height: auto;
+  opacity: 0.8; /* Adjust opacity if your splash has a solid background */
+  z-index: 1; /* Place it behind the heroImage */
+  object-fit: contain; /* Ensures the entire splash image is visible */
+}
+
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  
+  .heroContent {
+    max-width: 100%;
+    padding-right: 0;
+  }
+  
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  
+  .heroImageContainer {
+    margin-top: 2rem;
+  }
+  
+  .buttonContainer {
+    justify-content: center;
+  }
+
+  .splashImage {
+    display: none; /* Hide on smaller screens for cleaner layout */
+  }
+}
